@@ -1,4 +1,11 @@
-# Uma VPS Ubuntu, nove sistemas em produção
+# FORTEARCO
+
+**Infrastructure & DevOps Engineering**
+
+> Arquitetura, documentação e operação da infraestrutura que hospeda o ecossistema.
+>
+> **A Vladson Labs Project** · Developed by Vladson Bezerra
+> Participação autoral: Arquitetura, documentação e operação. Os componentes são de terceiros.
 
 Relato técnico da infraestrutura que hospeda todos os projetos deste portfólio: **um único
 servidor Ubuntu 24.04 LTS**, 2 vCPUs e 7,75 GiB de RAM, rodando em produção os sistemas de
@@ -28,14 +35,14 @@ folga.
 
 | Sistema | Como | Repositório |
 | --- | --- | --- |
-| BIOMIE v2 — BI comercial | Docker: Postgres 17, PostgREST, GoTrue, nginx, web e worker | [biomie-v2](https://github.com/bvladson/biomie-v2) |
-| BIOMIE v1 — BI em PHP | php-fpm + MariaDB (desativado em 23/10/2026) | [biomie-v1](https://github.com/bvladson/biomie-v1) |
-| Site MAG + CRM comercial | Docker, 3 containers, SQLite | [mag-site-crm](https://github.com/bvladson/mag-site-crm) |
-| MAG AI — LLM local | Docker: Ollama + gateway, isolado da rede | [mag-ai](https://github.com/bvladson/mag-ai) |
-| Base de tarefas MAG | php-fpm + instância MariaDB exclusiva | [mag-base](https://github.com/bvladson/mag-base) |
-| ERP da VSB (ERPNext) | Docker, 9 containers | [vsb-360-integrations](https://github.com/bvladson/vsb-360-integrations) |
-| n8n da VSB | Docker, 3 containers | [vsb-360-integrations](https://github.com/bvladson/vsb-360-integrations) |
-| Site e CMS da VSB | Docker + WordPress | [vsb-site-institucional](https://github.com/bvladson/vsb-site-institucional) |
+| BIOMIE v2 — BI comercial | Docker: Postgres 17, PostgREST, GoTrue, nginx, web e worker | [biomie-v2](https://github.com/bvladson/alvorumo-v2) |
+| BIOMIE v1 — BI em PHP | php-fpm + MariaDB (desativado em 23/10/2026) | [biomie-v1](https://github.com/bvladson/alvorumo-v1) |
+| Site MAG + CRM comercial | Docker, 3 containers, SQLite | [mag-site-crm](https://github.com/bvladson/elofarol-web) |
+| MAG AI — LLM local | Docker: Ollama + gateway, isolado da rede | [mag-ai](https://github.com/bvladson/sabelar-ai) |
+| Base de tarefas MAG | php-fpm + instância MariaDB exclusiva | [mag-base](https://github.com/bvladson/pautelo) |
+| ERP da VSB (ERPNext) | Docker, 9 containers | [vsb-360-integrations](https://github.com/bvladson/entreliga) |
+| n8n da VSB | Docker, 3 containers | [vsb-360-integrations](https://github.com/bvladson/entreliga) |
+| Site e CMS da VSB | Docker + WordPress | [vsb-site-institucional](https://github.com/bvladson/vitracora-web) |
 | SCF — RH e folha | Docker, 2 containers | — |
 
 Mais o conector de WhatsApp (WAHA) e o *builder* da homologação do BIOMIE.
@@ -54,8 +61,8 @@ usuário, com qual limite de memória e CPU, onde ficam meus dados, quais arquiv
 e qual o modo deles, que cron é meu, e **o que no servidor não me pertence**.
 
 Sem isso, em um servidor com nove sistemas, ninguém sabe o que pode reiniciar.
-→ Exemplos reais: [site MAG](https://github.com/bvladson/mag-site-crm/blob/main/deploy/srv/MANIFESTO.md)
-· [MAG AI](https://github.com/bvladson/mag-ai/blob/main/srv/MANIFESTO.md)
+→ Exemplos reais: [site MAG](https://github.com/bvladson/elofarol-web/blob/main/deploy/srv/MANIFESTO.md)
+· [MAG AI](https://github.com/bvladson/sabelar-ai/blob/main/srv/MANIFESTO.md)
 
 ### 2. Nada entra em produção sem os quatro itens
 
@@ -82,7 +89,7 @@ Testes pesados só rodam:
   • com o servidor folgado — carga de 1 min abaixo de 1,0 nas 2 CPUs
 Fora disso o comando é RECUSADO.
 ```
-→ [`janela_testes.py`](https://github.com/bvladson/biomie-v2/blob/main/ops/janela_testes.py)
+→ [`janela_testes.py`](https://github.com/bvladson/alvorumo-v2/blob/main/ops/janela_testes.py)
 
 Recusa não é falha: o script sai com sucesso e explica por que não rodou. Isso permite
 agendar sem medo de alarme falso.
@@ -96,7 +103,7 @@ servidor e **confere o hash** na origem e no destino. Cada pacote carrega dentro
 E a restauração foi exercitada de verdade, não presumida: a do banco do BIOMIE v1 foi
 reconstruída do arquivo cifrado e conferida tabela a tabela — **119 de 119 tabelas,
 2.670.587 linhas idênticas**. Só depois disso o desligamento do sistema antigo foi autorizado.
-→ [procedimento de restauração](https://github.com/bvladson/mag-site-crm/blob/main/deploy/srv/RESTORE.md)
+→ [procedimento de restauração](https://github.com/bvladson/elofarol-web/blob/main/deploy/srv/RESTORE.md)
 
 ### 5. Segredo não passa pela máquina de desenvolvimento
 
@@ -125,7 +132,7 @@ bloqueado 172.16.14.1:22    (ECONNREFUSED)   ← SSH do host
 
 Todas as linhas dizem "bloqueado". Essa é a prova de que a rede do serviço novo não alcança
 nada — e ela fica no repositório, datada.
-→ [evidências de isolamento](https://github.com/bvladson/mag-ai/tree/main/docs/evidencias-20261107)
+→ [evidências de isolamento](https://github.com/bvladson/sabelar-ai/tree/main/docs/evidencias-20261107)
 
 Cada sistema roda sob **usuário de sistema próprio, sem login**, com raiz do container
 somente leitura, sem capabilities, e limites de memória e CPU declarados no compose.
